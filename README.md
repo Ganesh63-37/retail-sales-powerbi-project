@@ -1,49 +1,79 @@
-﻿
-
 Retail Sales Analysis (SQL & Power BI)
-An end-to-end analysis of an online retail dataset covering 2,000 orders between 2024 and 2025. I used MySQL to dig into the raw data and Power BI to build an interactive dashboard tracking revenue, profit margins, regional performance, and discount impact.
 
-What I Wanted to Find Out
-• Which product categories drive the most revenue versus the highest profit?
-• How did sales perform year-over-year, and when are the seasonal peaks?
-• Which regions are carrying the business, and where is growth lagging?
-• At what point do discounts start eating into profit margins?
-Tech Stack & Data
-• MySQL 8: Data setup and exploratory queries using GROUP BY, CTEs, and window functions (RANK, LAG).
-• Power BI Desktop: Data modeling, DAX measures, and interactive reporting.
-• Dataset: data/retail_sales_data.csv — 2,000 rows and 17 columns covering order dates, customer segments, Indian regions/cities, product categories, pricing, discounts, and payment modes.
-Key Findings
-• The Big Picture: The store generated ₹1.72 crore in sales and ₹27.75 lakh in profit (a 16.2% overall margin) with an average order value of ₹8,580.
-• Revenue vs. Profit Drivers: Electronics (₹62.8 lakh) and Furniture (₹57.3 lakh) bring in ~70% of total revenue, but they operate on thin margins (10–12%). Clothing is third in sales (₹32.3 lakh) but is the real profit engine, bringing in ₹10.5 lakh at a 32.5% margin.
-• Top Products: Jackets (₹4.47 lakh), Sofa Sets (₹3.15 lakh), and Jeans (₹2.79 lakh) generated the highest total profit.
-• Regional Split: The West region leads with 39.1% of sales (₹67.1 lakh), followed by South (30.0%) and North (23.1%). The East trails behind at just 7.9%.
-• Seasonality & YoY Dip: Sales spike every October due to the festive season, while September is consistently the slowest month. Overall sales dropped 9.4% in 2025 (from ₹90.0 lakh down to ₹81.6 lakh), largely because October 2025 couldn't match the previous year's festive surge.
-• The Discount Trap: Profit margins drop from 21.4% (no discount) down to 4.2% when a 20% discount is applied. Across the dataset, 125 orders (6.3%) actually lost money.
-• Payment Trends: UPI is the preferred checkout method, accounting for 39.1% of all orders.
-Business Recommendations
-1. Cap standard discounts at 10%: Anything higher erodes margins too aggressively.
-2. Push Clothing during festive peaks: Pair high-margin apparel with high-traffic Electronics/Furniture sales in October.
-3. Fix the September slump: Run targeted pre-festive promotions in late August/September to smooth out the Q3 dip.
-4. Investigate the East region: Audit delivery times, marketing spend, or product availability to see why the East lags behind other regions.
-Dashboard & SQL Breakdown
-Power BI Features:
+This project looks at 2,000 online store orders from 2024 to 2025. I used MySQL to explore the raw numbers and Power BI to create an easy-to-read visual dashboard. The goal was to track total sales, profits, regional performance, and how discounts affect earnings.
 
+(Note: This project uses practice data created for my portfolio.)
 
-• KPI Cards: Total Sales, Total Profit, Profit Margin %, Total Orders, and Average Order Value.
-• Visuals: Monthly trend comparison (2024 vs. 2025), category revenue/profit breakdown, regional sales, payment mode split, and top 5 profitable products.
-• Interactive Slicers: Filter dynamically by Year, Region, and Category.
-SQL Queries (sql/analysis.sql): Includes 10 standalone queries covering KPI summaries, YoY growth comparisons using LAG(), regional market share percentages, discount tier breakdowns, and top-performing categories per region using RANK().
+Questions I Wanted to Answer
 
+Which product categories bring in the most money, and which ones make the most actual profit?
 
-How to Run This Project
-Plaintext
+How did sales compare between 2024 and 2025, and which months are the busiest?
+
+Which regions perform the best, and which ones are falling behind?
+
+When do discounts get too high and start hurting our profit?
+
+Tools & Data Used
+
+MySQL 8: Used to organize the data and run queries to calculate totals, rankings, and yearly growth.
+
+Power BI Desktop: Used to build the interactive charts and dashboard.
+
+Dataset (data/retail_sales_data.csv): A table with 2,000 orders and 17 details per order, including dates, customer types, Indian cities/regions, product categories, prices, discounts, and payment methods.
+
+What I Found (Key Insights)
+
+Overall Numbers: The store made ₹1.72 crore in total sales and ₹27.75 lakh in profit. On average, each order was worth ₹8,580, and the overall profit margin was 16.2%.
+
+Sales vs. Profit: Electronics (₹62.8 lakh) and Furniture (₹57.3 lakh) bring in about 70% of all sales money, but they have low profit margins (10–12%). Clothing is third in sales (₹32.3 lakh), but it makes the most profit (₹10.5 lakh) because it has a much higher profit margin (32.5%).
+
+Best-Selling Profit Makers: Jackets (₹4.47 lakh), Sofa Sets (₹3.15 lakh), and Jeans (₹2.79 lakh) brought in the highest total profit.
+
+Regional Performance: The West region brings in the most sales (39.1% or ₹67.1 lakh), followed by the South (30.0%) and North (23.1%). The East region is far behind at just 7.9%.
+
+Busiest & Slowest Months: Sales jump every October because of the festive season, while September is always the slowest month. Overall, sales dropped by 9.4% in 2025 (from ₹90.0 lakh down to ₹81.6 lakh), mostly because October 2025 was not as busy as October 2024.
+
+The Problem with High Discounts: When there is no discount, the profit margin is 21.4%. When a 20% discount is given, the profit margin drops to just 4.2%. In fact, 125 orders (6.3%) actually lost money for the store.
+
+Favorite Payment Method: UPI is the most popular way to pay, used in 39.1% of all orders.
+
+My Recommendations
+
+Keep standard discounts at 10% or less: Bigger discounts take away too much profit.
+
+Promote Clothing during festive sales: Since Electronics and Furniture bring in a lot of shoppers in October, bundle or promote high-profit Clothing items alongside them.
+
+Boost September sales: Run special pre-festive offers in late August and September to help fix the drop in sales before October.
+
+Look into the East region: Check delivery speeds, marketing efforts, and stock availability to understand why sales are so low in the East.
+
+What's Inside This Project
+
+Power BI Dashboard
+
+Summary Cards: Shows Total Sales, Total Profit, Profit Margin %, Total Orders, and Average Order Value at a glance.
+
+Charts: Compares 2024 vs. 2025 monthly sales, breaks down sales and profit by category and region, shows payment methods, and highlights the top 5 most profitable products.
+
+Filters: Lets you click to filter the whole dashboard by Year, Region, or Category.
+
+SQL Scripts (sql/analysis.sql)
+
+Contains 10 ready-to-use queries that calculate overall totals, yearly sales growth, regional sales shares, the impact of different discount levels, and the best-selling category in each region.
+
+How to Use This Project
+
 retail-sales-powerbi-project/
-├── data/          # Raw CSV dataset
-├── dashboard/     # Power BI (.pbix) file
-├── images/        # Dashboard screenshot
-├── sql/           # Database setup & analysis scripts
-└── README.md
-1. Power BI: Clone the repo and open dashboard/Retail_Sales_Dashboard.pbix in Power BI Desktop.
-2. MySQL: Run sql/setup_and_load_data.sql in MySQL Workbench to build the database and import the CSV, then execute the queries in sql/analysis.sql.
-Ganesh Shinde | Aspiring Data Analyst | Pune, India
+├── data/          # Raw CSV data file
+├── dashboard/     # Power BI (.pbix) dashboard file
+├── images/        # Screenshot of the dashboard
+├── sql/           # SQL setup and analysis files
+└── README.md      # Project summary
 
+
+View the Dashboard: Download this project and open dashboard/Retail_Sales_Dashboard.pbix using Power BI Desktop.
+
+Run the SQL Queries: Open sql/setup_and_load_data.sql in MySQL Workbench to create the database and load the CSV file. Then, run the queries inside sql/analysis.sql.
+
+Ganesh Shinde | Aspiring Data Analyst | Pune, India
