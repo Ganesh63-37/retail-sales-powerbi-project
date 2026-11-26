@@ -1,18 +1,7 @@
 Retail Sales Analysis (SQL & Power BI)
 
-This project looks at 2,000 online store orders from 2024 to 2025. I used MySQL to explore the raw numbers and Power BI to create an easy-to-read visual dashboard. The goal was to track total sales, profits, regional performance, and how discounts affect earnings.
+This project looks at 2,000 online store orders from 2024 to 2025. I used MySQL to explore the raw numbers and Power BI to create an easy-to-read visual dashboard. The goal was to track total sales, profits, regional performance, and how discounts affect earnings.This project uses practice data created for my portfolio
 
-(Note: This project uses practice data created for my portfolio.)
-
-Questions I Wanted to Answer
-
-Which product categories bring in the most money, and which ones make the most actual profit?
-
-How did sales compare between 2024 and 2025, and which months are the busiest?
-
-Which regions perform the best, and which ones are falling behind?
-
-When do discounts get too high and start hurting our profit?
 
 Tools & Data Used
 
@@ -58,19 +47,11 @@ Charts: Compares 2024 vs. 2025 monthly sales, breaks down sales and profit by ca
 
 Filters: Lets you click to filter the whole dashboard by Year, Region, or Category.
 
-SQL Scripts (sql/analysis.sql)
+SQL Scripts
 
 Contains 10 ready-to-use queries that calculate overall totals, yearly sales growth, regional sales shares, the impact of different discount levels, and the best-selling category in each region.
 
 How to Use This Project
-
-retail-sales-powerbi-project/
-├── data/          # Raw CSV data file
-├── dashboard/     # Power BI (.pbix) dashboard file
-├── images/        # Screenshot of the dashboard
-├── sql/           # SQL setup and analysis files
-└── README.md      # Project summary
-
 
 View the Dashboard: Download this project and open dashboard/Retail_Sales_Dashboard.pbix using Power BI Desktop.
 
